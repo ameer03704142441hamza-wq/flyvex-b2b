@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flyvex B2B Agent Desk — Powered by AL-AMEER GLOBAL TOUR AND TRAVELS</title>
+  <style>
+    :root {
+      --bg-deep: #061124;
+      --bg-panel: #0b1933;
+      --bg-inner: #0e2142;
+      --gold: #d4af37;
+      --gold-bright: #f4cd4d;
+      --gold-border: rgba(212, 175, 55, 0.36);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { min-height: 100vh; background: radial-gradient(circle at 60% 10%, #0f2650 0%, #061124 65%, #040a16 100%); color: var(--text); }
+    .hidden { display: none !important; }
+
+    /* STRICT LOGIN-FIRST B2B GATE */
+    .login-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-card { width: 100%; max-width: 420px; background: var(--bg-panel); border: 1px solid var(--gold); border-radius: 16px; padding: 30px 26px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); }
+    .login-logo { display: flex; align-items: center; gap: 11px; margin-bottom: 18px; }
+    .login-logo img { height: 42px; width: auto; border-radius: 6px; }
+    .login-brand { font-family: Georgia, serif; font-size: 20px; font-weight: 900; color: var(--gold-bright); letter-spacing: 0.4px; }
+    .login-sub { font-size: 11px; color: #cbd5e1; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+    .login-badge { display: inline-block; background: rgba(212, 175, 55, 0.16); border: 1px solid var(--gold-border); color: var(--gold-bright); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+    .err-box { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.55); color: #fecaca; padding: 9px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
+
+    .fld { margin-bottom: 12px; }
+    .fld label { display: block; font-size: 11px; font-weight: 800; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .fld input, .fld select, .fld textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.38); background: #061124; color: #fff; font-size: 13.5px; font-weight: 600; outline: none; }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--gold-bright); }
+
+    .btn-gold { width: 100%; padding: 11px 16px; border: none; border-radius: 9px; background: linear-gradient(180deg, #f6d354, #d4a62a); color: #061124; font-size: 13.5px; font-weight: 900; cursor: pointer; }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-green { padding: 8px 13px; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.18); color: #6ee7b7; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-ghost { padding: 8px 13px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.35); background: #061124; color: #e2e8f0; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-red { padding: 8px 13px; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.16); color: #fca5a5; font-size: 12px; font-weight: 800; cursor: pointer; }
+
+    /* AUTHENTICATED B2B WORKSPACE */
+    .topbar { background: rgba(6, 17, 36, 0.96); border-bottom: 1px solid var(--gold-border); padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 80; }
+    .tb-brand { display: flex; align-items: center; gap: 10px; }
+    .tb-brand img { height: 36px; width: auto; }
+    .tb-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-tab { border: 1px solid transparent; background: transparent; color: #cbd5e1; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .nav-tab:hover { background: rgba(212, 175, 55, 0.12); color: #fff; }
+    .nav-tab.active { background: rgba(212, 175, 55, 0.22); border-color: var(--gold); color: var(--gold-bright); font-weight: 800; }
+    .agent-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; font-size: 12px; font-weight: 800; }
+
+    .workspace { max-width: 1360px; margin: 0 auto; padding: 20px 22px 44px; }
+    .panel { background: var(--bg-panel); border: 1px solid var(--gold-border); border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+    .panel-head h2 { font-size: 17px; color: var(--gold-bright); font-weight: 800; }
+
+    .search-grid { display: grid; grid-template-columns: 1.4fr auto 1.4fr 1.15fr 1.15fr 1.1fr; gap: 10px; align-items: end; }
+    .swap-btn { width: 38px; height: 40px; border-radius: 50%; border: 1px solid var(--gold-border); background: #061124; color: var(--gold-bright); font-size: 16px; font-weight: 900; cursor: pointer; }
+
+    /* FLIGHT RESULT CARDS */
+    .f-card { background: #061124; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+    .f-row { display: grid; grid-template-columns: 1.15fr 1.55fr 1.15fr; gap: 14px; align-items: center; }
+    .al-ico { width: 40px; height: 40px; border-radius: 10px; background: rgba(212, 175, 55, 0.18); border: 1px solid var(--gold-border); color: var(--gold-bright); font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .f-mid { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: center; }
+    .f-line { flex: 1; border-top: 2px dashed rgba(212, 175, 55, 0.35); margin: 4px 6px; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .p-green { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .p-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .p-gold { background: rgba(212, 175, 55, 0.2); color: var(--gold-bright); border: 1px solid var(--gold-border); }
+
+    .fams { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(212, 175, 55, 0.2); }
+    .fams.open { display: grid; }
+    .fam { background: var(--bg-panel); border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; font-size: 12px; }
+
+    /* KPI & TABLES */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: #061124; border: 1px solid var(--gold-border); border-radius: 11px; padding: 14px; }
+    .kpi small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .kpi strong { display: block; font-size: 22px; color: var(--gold-bright); margin-top: 4px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); text-align: left; }
+    th { font-size: 11px; text-transform: uppercase; color: var(--gold-bright); background: rgba(6, 17, 36, 0.7); }
+
+    /* MODALS & TOAST */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(3, 8, 20, 0.86); z-index: 220; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal { width: 100%; max-width: 560px; background: var(--bg-panel); border: 1px solid var(--gold); border-radius: 14px; padding: 20px; max-height: 92vh; overflow-y: auto; }
+    .m-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid rgba(212, 175, 55, 0.22); }
+    .m-head h3 { font-size: 16px; color: var(--gold-bright); font-weight: 800; }
+    .toast { display: none; position: fixed; bottom: 20px; right: 20px; z-index: 350; background: #0b1933; border: 1px solid var(--gold-bright); color: #fff; padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; }
+    .toast.show { display: block; }
+
+    @media (max-width: 1020px) {
+      .search-grid, .f-row, .fams, .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. STRICT LOGIN-FIRST B2B PARTNER GATE ==================== -->
+  <div id="loginGate" class="login-gate">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="/logo.png" alt="AL-AMEER GLOBAL" onerror="this.style.display='none'" />
+        <div>
+          <div class="login-brand">Flyvex B2B Agent Desk</div>
+          <div class="login-sub">Powered by AL-AMEER GLOBAL TOUR AND TRAVELS</div>
+        </div>
+      </div>
+
+      <span class="login-badge">&#128274; CLOSED-LOOP B2B PARTNER ACCESS ONLY</span>
+      <div id="loginErr" class="err-box hidden"></div>
+
+      <div class="fld">
+        <label>Owner-Issued Agent ID</label>
+        <input id="loginAgentId" placeholder="e.g. AAG-01" style="text-transform:uppercase;" autocomplete="username" />
+      </div>
+      <div class="fld">
+        <label>Agent Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter your assigned password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doAgentLogin()" />
+      </div>
+
+      <button type="button" id="btnLoginSubmit" class="btn-gold" style="margin-top:6px;" onclick="doAgentLogin()">SIGN IN TO B2B AGENT DESK</button>
+
+      <div style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(212,175,55,0.2); font-size:11.5px; color:var(--muted); text-align:center; line-height:1.5;">
+        Self-registration is disabled. Authorized sub-agents only.<br />
+        Need an Agent ID? Contact <b>AL-AMEER GLOBAL</b>, Hanif Park Chowk, Badami Bagh, Lahore.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. AUTHENTICATED B2B TICKETING WORKSPACE ==================== -->
+  <div id="workspaceShell" class="hidden">
+    <header class="topbar">
+      <div class="tb-brand">
+        <img src="/logo.png" alt="AL-AMEER GLOBAL" onerror="this.style.display='none'" />
+        <div>
+          <div style="font-family:Georgia,serif; font-size:17px; font-weight:900; color:var(--gold-bright);">Flyvex B2B Agent Desk</div>
+          <div style="font-size:10.5px; color:#cbd5e1; letter-spacing:0.8px;">POWERED BY AL-AMEER GLOBAL TOUR AND TRAVELS</div>
+        </div>
+      </div>
+
+      <nav class="tb-nav">
+        <button class="nav-tab active" id="tab-search" onclick="switchTab('search')">&#9992; Flight Search</button>
+        <button class="nav-tab" id="tab-bookings" onclick="switchTab('bookings')">&#128203; My Bookings &amp; PNRs</button>
+        <button class="nav-tab" id="tab-quote" onclick="switchTab('quote')">&#128172; Customer Quote Generator</button>
+        <button class="nav-tab" id="tab-ledger" onclick="switchTab('ledger')">&#128202; Ledger &amp; Support</button>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="agent-pill" id="agentPill">&#128100; AAG-01</span>
+        <button class="btn-red" onclick="doLogout()">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- TAB 1: FLIGHT SEARCH (AGENT NET B2B FARES) -->
+      <section id="view-search">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>&#9992; B2B Agent Net Fare Flight Search</h2>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-ghost" id="tp-one_way" style="border-color:var(--gold); color:var(--gold-bright);" onclick="setTrip('one_way')">One-Way</button>
+              <button class="btn-ghost" id="tp-round_trip" onclick="setTrip('round_trip')">Round-Trip</button>
+            </div>
+          </div>
+
+          <div class="search-grid">
+            <div class="fld" style="margin:0;">
+              <label>From (IATA)</label>
+              <input id="sOrigin" list="airportsList" value="LHE" style="text-transform:uppercase;" />
+            </div>
+            <div style="text-align:center;"><button type="button" class="swap-btn" onclick="swapAirports()">&#8644;</button></div>
+            <div class="fld" style="margin:0;">
+              <label>To (IATA)</label>
+              <input id="sDest" list="airportsList" value="JED" style="text-transform:uppercase;" />
+            </div>
+            <div class="fld" style="margin:0;">
+              <label>Departure Date</label>
+              <input id="sDepart" type="date" onchange="guardDates()" />
+            </div>
+            <div class="fld" id="sRetWrap" style="margin:0; opacity:0.45;">
+              <label>Return Date</label>
+              <input id="sReturn" type="date" disabled />
+            </div>
+            <div>
+              <button type="button" class="btn-gold" onclick="searchB2BFlights()">Search Net Fares</button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:12px; padding-top:12px; border-top:1px solid rgba(212,175,55,0.18); font-size:12.5px;">
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <span>Adults: <input id="paxA" type="number" min="1" max="9" value="1" style="width:52px; padding:4px 6px; border-radius:6px; border:1px solid var(--gold-border); background:#061124; color:#fff;" /></span>
+              <span>Children: <input id="paxC" type="number" min="0" max="6" value="0" style="width:52px; padding:4px 6px; border-radius:6px; border:1px solid var(--gold-border); background:#061124; color:#fff;" /></span>
+              <span>Infants: <input id="paxI" type="number" min="0" max="4" value="0" style="width:52px; padding:4px 6px; border-radius:6px; border:1px solid var(--gold-border); background:#061124; color:#fff;" /></span>
+              <select id="sCabin" style="padding:5px 9px; border-radius:6px; border:1px solid var(--gold-border); background:#061124; color:#fff; font-weight:700;">
+                <option value="Economy">Economy</option>
+                <option value="Economy Plus">Economy Plus</option>
+                <option value="Business">Business</option>
+                <option value="First">First Class</option>
+              </select>
+            </div>
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:#cbd5e1;">
+              <input type="checkbox" id="sDirectOnly" /> Direct / Non-Stop Only
+            </label>
+          </div>
+        </div>
+
+        <div id="searchStatus" style="font-size:12.5px; color:var(--muted); margin-bottom:10px; font-weight:700;"></div>
+        <div id="b2bResultsList"></div>
+      </section>
+
+      <!-- TAB 2: MY BOOKINGS & PNRs -->
+      <section id="view-bookings" class="hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>&#128203; My Submitted Bookings &amp; PNRs</h2>
+            <button class="btn-ghost" onclick="loadAgentBookings()">&#8635; Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Booking Ref</th>
+                  <th>Passenger</th>
+                  <th>Route &amp; Date</th>
+                  <th>Airline / Family</th>
+                  <th>Agent Net Fare</th>
+                  <th>Payment / TID</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsBody">
+                <tr><td colspan="7" style="text-align:center; color:var(--muted); padding:20px;">Loading bookings...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 1-CLICK CUSTOMER QUOTE GENERATOR (NEVER SHOWS B2B NET RATE) -->
+      <section id="view-quote" class="hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>&#128172; Customer Quote &amp; Printable Itinerary Generator</h2>
+            <span class="pill p-green">B2B Net Rate Strictly Hidden from Customer</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1.15fr; gap:16px;">
+            <div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="fld"><label>Your Agency / Agent Name</label><input id="qAgencyName" placeholder="Your Travel Desk Name" /></div>
+                <div class="fld"><label>Your WhatsApp / Phone</label><input id="qAgencyPhone" placeholder="0300-1234567" /></div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="fld"><label>Airline &amp; Flight No</label><input id="qAirline" placeholder="e.g. Saudia (SV-735)" /></div>
+                <div class="fld"><label>Route &amp; Date</label><input id="qRouteDate" placeholder="e.g. LHE → JED | 2026-12-20" /></div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="fld"><label>Timings &amp; Stops</label><input id="qTimings" placeholder="09:00 → 14:15 | Non-Stop" /></div>
+                <div class="fld"><label>Baggage &amp; Rules</label><input id="qRules" placeholder="30kg + 7kg | Refundable" /></div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="fld"><label>Agent Net Rate (PKR — Private)</label><input id="qNetFare" type="number" min="0" value="0" oninput="refreshQuotePreview()" /></div>
+                <div class="fld"><label style="color:#34d399;">+ My Profit Markup (PKR)</label><input id="qMarkup" type="number" min="0" step="500" value="2000" oninput="refreshQuotePreview()" style="border-color:#10b981;" /></div>
+              </div>
+              <div style="background:#061124; border:1px solid rgba(16,185,129,0.45); border-radius:9px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:12px; color:#cbd5e1;">Final Customer Quote Price:</span>
+                <strong id="qFinalPrice" style="font-size:20px; color:#34d399;">PKR 2,000</strong>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column;">
+              <div class="fld" style="flex:1; display:flex; flex-direction:column;">
+                <label>Customer-Safe WhatsApp &amp; Printable Itinerary Preview</label>
+                <textarea id="qPreviewText" style="flex:1; min-height:220px; line-height:1.5;"></textarea>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn-green" style="flex:1;" onclick="copyQuoteText()">&#128203; Copy for WhatsApp</button>
+                <button class="btn-gold" style="flex:1;" onclick="printCustomerItinerary()">&#128424; Print Customer Itinerary</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LEDGER & HEAD OFFICE SUPPORT -->
+      <section id="view-ledger" class="hidden">
+        <div class="kpi-grid">
+          <div class="kpi"><small>Total Submitted Bookings</small><strong id="ldTotalBk">0</strong></div>
+          <div class="kpi"><small>Synced to Head Office</small><strong id="ldSyncedBk" style="color:#34d399;">0</strong></div>
+          <div class="kpi"><small>Total B2B Net Volume</small><strong id="ldVolume">PKR 0</strong></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>&#127974; Head Office Settlement Accounts &amp; 24/7 Support</h2>
+            <button class="btn-green" onclick="openHeadOfficeWhatsApp()">&#128172; Contact Head Office WhatsApp</button>
+          </div>
+          <div id="settlementAccountsGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-bottom:14px;"></div>
+          <div style="font-size:12.5px; color:var(--muted);">
+            <b>Head Office:</b> AL-AMEER GLOBAL TOUR AND TRAVELS — Shop No 1, Hanif Park Chowk, Badami Bagh, Lahore, Pakistan.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- AGENT BOOKING SUBMISSION MODAL -->
+  <div class="modal-bg" id="bookingModal">
+    <div class="modal">
+      <div class="m-head">
+        <h3>&#9992; Submit Agent Booking to Head Office</h3>
+        <button class="btn-ghost" onclick="closeModal('bookingModal')">&#10005;</button>
+      </div>
+      <div id="bkSummary" style="background:#061124; border:1px solid var(--gold-border); border-radius:9px; padding:11px; margin-bottom:12px; font-size:12.5px;"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="fld"><label>Passenger Full Name (Passport)</label><input id="bkName" placeholder="e.g. MUHAMMAD BILAL" /></div>
+        <div class="fld"><label>Passport / CNIC</label><input id="bkPassport" placeholder="e.g. AB1234567" /></div>
+        <div class="fld"><label>Nationality</label><input id="bkNat" value="Pakistan" /></div>
+        <div class="fld"><label>Passenger / Agent Mobile</label><input id="bkPhone" placeholder="0300-1234567" /></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="fld">
+          <label>Settlement Method</label>
+          <select id="bkPayMethod">
+            <option value="Faysal Bank">Faysal Bank</option>
+            <option value="UBL">UBL</option>
+            <option value="NayaPay">NayaPay</option>
+            <option value="JazzCash">JazzCash</option>
+            <option value="Agency Credit / Lahore Cash">Agency Credit / Lahore Cash</option>
+          </select>
+        </div>
+        <div class="fld"><label>Payment Reference / TID</label><input id="bkTid" placeholder="Enter TID / Slip Ref" /></div>
+      </div>
+      <div class="fld"><label>Upload Payment Slip Screenshot (Optional)</label><input id="bkReceipt" type="file" accept="image/*" style="padding:7px;" /></div>
+      <button class="btn-gold" onclick="submitAgentBooking()">&#10004; Submit Booking for Ticket Issuance</button>
+    </div>
+  </div>
+
+  <datalist id="airportsList">
+    <option value="LHE">LHE - Lahore</option>
+    <option value="ISB">ISB - Islamabad</option>
+    <option value="KHI">KHI - Karachi</option>
+    <option value="PEW">PEW - Peshawar</option>
+    <option value="MUX">MUX - Multan</option>
+    <option value="SKT">SKT - Sialkot</option>
+    <option value="JED">JED - Jeddah</option>
+    <option value="MED">MED - Madinah</option>
+    <option value="RUH">RUH - Riyadh</option>
+    <option value="DXB">DXB - Dubai</option>
+    <option value="AUH">AUH - Abu Dhabi</option>
+    <option value="DOH">DOH - Doha</option>
+    <option value="LHR">LHR - London</option>
+    <option value="IST">IST - Istanbul</option>
+  </datalist>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let AGENT_TOKEN = sessionStorage.getItem("fvx_b2b_token") || "";
+    let AGENT_INFO = null;
+    let HEAD_OFFICE = { whatsapp: "923001110101" };
+    let TRIP_TYPE = "one_way";
+    let B2B_FLIGHTS = [];
+    let PENDING_BOOKING = null;
+
+    function showToast(m) {
+      const t = document.getElementById("toast");
+      t.textContent = m;
+      t.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.remove("show"), 3500);
+    }
+
+    function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    async function b2bFetch(url, opts = {}) {
+      const hdrs = Object.assign({ "Content-Type": "application/json", "Authorization": "Bearer " + AGENT_TOKEN }, opts.headers || {});
+      const r = await fetch(url, Object.assign({}, opts, { headers: hdrs }));
+      if (r.status === 401 || r.status === 403) {
+        AGENT_TOKEN = "";
+        sessionStorage.removeItem("fvx_b2b_token");
+        showGate();
+        throw new Error("Session expired or revoked — please sign in again.");
+      }
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.detail || "Request failed");
+      return d;
+    }
+
+    function showGate() {
+      document.getElementById("loginGate").classList.remove("hidden");
+      document.getElementById("workspaceShell").classList.add("hidden");
+    }
+
+    function showWorkspace() {
+      document.getElementById("loginGate").classList.add("hidden");
+      document.getElementById("workspaceShell").classList.remove("hidden");
+    }
+
+    // ---------- STRICT B2B PARTNER LOGIN ----------
+    async function doAgentLogin() {
+      const errBox = document.getElementById("loginErr");
+      errBox.classList.add("hidden");
+      const agent_id = document.getElementById("loginAgentId").value.trim().toUpperCase();
+      const password = document.getElementById("loginPassword").value;
+      if (!agent_id || !password) {
+        errBox.textContent = "Please enter your Owner-issued Agent ID and Password.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      const btn = document.getElementById("btnLoginSubmit");
+      btn.disabled = true;
+      btn.textContent = "Authenticating with Head Office...";
+      try {
+        const r = await fetch("/api/b2b/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ agent_id, password }),
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.detail || "Invalid Agent ID or Password");
+        AGENT_TOKEN = d.token;
+        AGENT_INFO = d.agent;
+        sessionStorage.setItem("fvx_b2b_token", AGENT_TOKEN);
+        await bootWorkspace();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "SIGN IN TO B2B AGENT DESK";
+      }
+    }
+
+    async function doLogout() {
+      try { await fetch("/api/b2b/logout", { method: "POST", headers: { Authorization: "Bearer " + AGENT_TOKEN } }); } catch (_) {}
+      AGENT_TOKEN = "";
+      AGENT_INFO = null;
+      sessionStorage.removeItem("fvx_b2b_token");
+      showGate();
+      showToast("Signed out of B2B Agent Desk.");
+    }
+
+    async function bootWorkspace() {
+      const me = await b2bFetch("/api/b2b/me");
+      AGENT_INFO = me.agent;
+      HEAD_OFFICE = me.head_office || HEAD_OFFICE;
+      document.getElementById("agentPill").innerHTML = `&#128100; ${esc(AGENT_INFO.agent_id)} &bull; ${esc(AGENT_INFO.full_name)}`;
+      document.getElementById("qAgencyName").value = AGENT_INFO.full_name || AGENT_INFO.agent_id;
+      document.getElementById("qAgencyPhone").value = AGENT_INFO.mobile_whatsapp || "";
+      showWorkspace();
+      initDates();
+      loadAgentBookings();
+      loadSettlementConfig();
+    }
+
+    function switchTab(t) {
+      ["search", "bookings", "quote", "ledger"].forEach(k => {
+        document.getElementById("tab-" + k).classList.toggle("active", k === t);
+        document.getElementById("view-" + k).classList.toggle("hidden", k !== t);
+      });
+      if (t === "bookings" || t === "ledger") loadAgentBookings();
+    }
+
+    // ---------- FLIGHT SEARCH ----------
+    function initDates() {
+      const today = new Date();
+      const fmt = d => d.toISOString().split("T")[0];
+      const dep = new Date(today.getTime() + 7 * 86400000);
+      const ret = new Date(today.getTime() + 14 * 86400000);
+      document.getElementById("sDepart").min = fmt(today);
+      document.getElementById("sDepart").value = fmt(dep);
+      document.getElementById("sReturn").min = fmt(dep);
+      document.getElementById("sReturn").value = fmt(ret);
+    }
+
+    function guardDates() {
+      const dep = document.getElementById("sDepart").value;
+      const ret = document.getElementById("sReturn");
+      ret.min = dep;
+      if (ret.value && ret.value < dep) ret.value = dep;
+    }
+
+    function setTrip(tp) {
+      TRIP_TYPE = tp;
+      document.getElementById("tp-one_way").style.borderColor = tp === "one_way" ? "var(--gold)" : "";
+      document.getElementById("tp-round_trip").style.borderColor = tp === "round_trip" ? "var(--gold)" : "";
+      document.getElementById("sReturn").disabled = tp !== "round_trip";
+      document.getElementById("sRetWrap").style.opacity = tp === "round_trip" ? "1" : "0.45";
+    }
+
+    function swapAirports() {
+      const o = document.getElementById("sOrigin");
+      const d = document.getElementById("sDest");
+      const tmp = o.value; o.value = d.value; d.value = tmp;
+    }
+
+    async function searchB2BFlights() {
+      const origin = document.getElementById("sOrigin").value.trim().slice(0, 3).toUpperCase() || "LHE";
+      const destination = document.getElementById("sDest").value.trim().slice(0, 3).toUpperCase() || "JED";
+      const departure_date = document.getElementById("sDepart").value;
+      const return_date = TRIP_TYPE === "round_trip" ? document.getElementById("sReturn").value : "";
+      const cabin = document.getElementById("sCabin").value;
+      const direct_only = document.getElementById("sDirectOnly").checked;
+
+      document.getElementById("b2bResultsList").innerHTML = `<div class="f-card" style="text-align:center; padding:26px;">Fetching live B2B Agent Net Fares for ${origin} &rarr; ${destination}...</div>`;
+      try {
+        const res = await b2bFetch("/api/b2b/flights/search", {
+          method: "POST",
+          body: JSON.stringify({
+            origin, destination, departure_date, return_date, cabin, trip_type: TRIP_TYPE, direct_only,
+            passengers: {
+              adults: Number(document.getElementById("paxA").value || 1),
+              children: Number(document.getElementById("paxC").value || 0),
+              infants: Number(document.getElementById("paxI").value || 0),
+            },
+          }),
+        });
+        B2B_FLIGHTS = res.results || [];
+        document.getElementById("searchStatus").textContent = res.message || `${B2B_FLIGHTS.length} live B2B fare(s) found.`;
+        renderB2BResults();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function renderB2BResults() {
+      const wrap = document.getElementById("b2bResultsList");
+      if (!B2B_FLIGHTS.length) {
+        wrap.innerHTML = `
+          <div class="f-card" style="text-align:center; padding:32px;">
+            <h3 style="color:var(--gold-bright); margin-bottom:6px;">No live B2B flights available for this route/date</h3>
+            <p style="color:var(--muted); font-size:13px; margin-bottom:14px;">Flyvex B2B displays 100% real-time Official API &amp; Head Office Group Fares only (zero dummy tickets).</p>
+            <button class="btn-green" onclick="openHeadOfficeWhatsApp()">&#128172; Request Urgent B2B Group Rate from Head Office</button>
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = B2B_FLIGHTS.map((f, idx) => `
+        <div class="f-card">
+          <div class="f-row">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="al-ico">${esc(f.airline_code || f.airline.slice(0, 2).toUpperCase())}</div>
+              <div>
+                <strong style="font-size:15px;">${esc(f.airline)}</strong>
+                <div style="font-size:12px; color:var(--muted);">${esc(f.flight_number)} &bull; ${esc(f.cabin)}</div>
+                <div style="margin-top:4px; display:flex; gap:5px; flex-wrap:wrap;">
+                  <span class="pill ${f.refundable ? "p-green" : "p-amber"}">${f.refundable ? "Refundable" : "Non-Ref"}</span>
+                  <span class="pill p-gold">${esc(f.baggage)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="f-mid">
+              <div><strong style="font-size:17px;">${esc(f.depart_time || "—")}</strong><div style="font-size:12px; color:var(--muted);">${esc(f.from_iata)}</div></div>
+              <div style="flex:1; padding:0 8px;">
+                <div style="font-size:11.5px; font-weight:800;">${esc(f.duration || "Direct")}</div>
+                <div class="f-line"></div>
+                <div style="font-size:11px; color:${f.stops === 0 ? "#34d399" : "#fcd34d"}; font-weight:800;">${esc(f.layover_details || (f.stops === 0 ? "Non-Stop" : f.stops + " Stop"))}</div>
+              </div>
+              <div><strong style="font-size:17px;">${esc(f.arrive_time || "—")}</strong><div style="font-size:12px; color:var(--muted);">${esc(f.to_iata)}</div></div>
+            </div>
+
+            <div style="text-align:right;">
+              <div style="font-size:11px; color:var(--muted); font-weight:700;">AGENT NET B2B FARE</div>
+              <div style="font-size:21px; font-weight:900; color:var(--gold-bright);">PKR ${Number(f.price).toLocaleString()}</div>
+              <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:8px; flex-wrap:wrap;">
+                <button class="btn-green" onclick="openQuoteFromFlight(${idx})">+ Add My Markup &amp; Quote</button>
+                <button class="btn-gold" style="width:auto; padding:8px 12px; font-size:12px;" onclick="document.getElementById('fams-${idx}').classList.toggle('open')">Fare Rules / Book &#9662;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="fams" id="fams-${idx}">
+            ${(f.fare_families || []).map(fm => `
+              <div class="fam">
+                <div>
+                  <strong style="color:var(--gold-bright); font-size:14px;">${esc(fm.family)}</strong>
+                  <div style="font-size:18px; font-weight:900; color:#34d399; margin:4px 0 6px;">PKR ${Number(fm.price).toLocaleString()} <span style="font-size:10.5px; color:var(--muted);">Net</span></div>
+                  <div>&#129523; ${esc(fm.baggage)}</div>
+                  <div>${fm.refundable ? "&#10004; Refundable" : "&#10006; Non-Refundable"}</div>
+                  <div>&#128260; ${esc(fm.change_fee)}</div>
+                </div>
+                <button class="btn-gold" style="padding:8px; font-size:12px;" onclick="openBookingModal('${esc(f.id)}','${esc(fm.family)}',${Number(fm.price)})">Book Seat (Submit to Owner)</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ---------- 1-CLICK CUSTOMER QUOTE GENERATOR (HIDES B2B NET RATE) ----------
+    function openQuoteFromFlight(idx) {
+      const f = B2B_FLIGHTS[idx];
+      if (!f) return;
+      document.getElementById("qAirline").value = `${f.airline} (${f.flight_number})`;
+      document.getElementById("qRouteDate").value = `${f.from_iata} → ${f.to_iata} | ${f.depart_date}`;
+      document.getElementById("qTimings").value = `${f.depart_time || "TBA"} → ${f.arrive_time || "TBA"} (${f.duration || "Direct"}) | ${f.layover_details || "Non-Stop"}`;
+      document.getElementById("qRules").value = `${f.baggage} | ${f.refundable ? "Refundable" : "Non-Refundable"}`;
+      document.getElementById("qNetFare").value = Number(f.price || 0);
+      refreshQuotePreview();
+      switchTab("quote");
+    }
+
+    function refreshQuotePreview() {
+      const agName = document.getElementById("qAgencyName").value.trim() || "Authorized Travel Desk";
+      const agPhone = document.getElementById("qAgencyPhone").value.trim() || "";
+      const al = document.getElementById("qAirline").value.trim() || "Airline";
+      const rd = document.getElementById("qRouteDate").value.trim() || "Route & Date";
+      const tm = document.getElementById("qTimings").value.trim() || "Flight Timings";
+      const rl = document.getElementById("qRules").value.trim() || "Standard Baggage";
+      const net = Number(document.getElementById("qNetFare").value || 0);
+      const mk = Number(document.getElementById("qMarkup").value || 0);
+      const custTotal = Math.max(0, net + mk);
+
+      document.getElementById("qFinalPrice").textContent = "PKR " + custTotal.toLocaleString();
+      // Strictly excludes net fare & markup breakdown!
+      document.getElementById("qPreviewText").value =
+        `✈️ *FLIGHT ITINERARY & QUOTATION*\n` +
+        `Prepared by: *${agName}*${agPhone ? ` (${agPhone})` : ""}\n\n` +
+        `• *Airline:* ${al}\n` +
+        `• *Route & Date:* ${rd}\n` +
+        `• *Schedule:* ${tm}\n` +
+        `• *Baggage & Rules:* ${rl}\n\n` +
+        `💰 *Total Ticket Fare:* PKR ${custTotal.toLocaleString()}\n\n` +
+        `⚡ Fares & seats are subject to live availability. Send passport copy to confirm booking immediately!`;
+    }
+
+    function copyQuoteText() {
+      const txt = document.getElementById("qPreviewText").value;
+      if (!txt) return showToast("Generate a quote first");
+      navigator.clipboard.writeText(txt).then(() => showToast("Customer Quote copied (B2B Net Rate hidden)!"));
+    }
+
+    function printCustomerItinerary() {
+      const txt = document.getElementById("qPreviewText").value;
+      if (!txt) return showToast("Generate a quote first");
+      const w = window.open("", "_blank", "width=720,height=600");
+      w.document.write(`<html><head><title>Customer Flight Quotation</title><style>body{font-family:Arial,sans-serif;padding:32px;line-height:1.7;color:#0f172a}pre{white-space:pre-wrap;font-family:inherit;font-size:15px;border:2px solid #d4af37;padding:22px;border-radius:12px}</style></head><body><h2>Flight Quotation</h2><pre>${esc(txt)}</pre><script>window.print();<\/script></body></html>`);
+      w.document.close();
+    }
+
+    // ---------- AGENT BOOKING SUBMISSION ----------
+    function openBookingModal(flightId, famName, netPrice) {
+      const f = B2B_FLIGHTS.find(x => x.id === flightId);
+      if (!f) return;
+      PENDING_BOOKING = { flight: f, fare_family: famName, total_price_pkr: netPrice };
+      document.getElementById("bkSummary").innerHTML = `
+        <strong>${esc(f.airline)} (${esc(f.flight_number)})</strong> &bull; ${esc(f.from_iata)} &rarr; ${esc(f.to_iata)} (${esc(f.depart_date)})<br />
+        Fare Family: <b>${esc(famName)}</b> &bull; Agent Net Payable: <strong style="color:#34d399;">PKR ${Number(netPrice).toLocaleString()}</strong>
+      `;
+      document.getElementById("bookingModal").classList.add("open");
+    }
+
+    function fileToB64(file) {
+      return new Promise(res => {
+        if (!file) return res("");
+        const rd = new FileReader();
+        rd.onload = () => res(String(rd.result || ""));
+        rd.onerror = () => res("");
+        rd.readAsDataURL(file);
+      });
+    }
+
+    async function submitAgentBooking() {
+      if (!PENDING_BOOKING) return;
+      const name = document.getElementById("bkName").value.trim();
+      const phone = document.getElementById("bkPhone").value.trim();
+      if (!name || !phone) return showToast("Enter Passenger Name and Mobile/WhatsApp");
+      const recB64 = await fileToB64(document.getElementById("bkReceipt").files?.[0]);
+      const f = PENDING_BOOKING.flight;
+
+      try {
+        const res = await b2bFetch("/api/b2b/bookings", {
+          method: "POST",
+          body: JSON.stringify({
+            flight_id: f.id,
+            provider: f.provider,
+            airline: f.airline,
+            flight_number: f.flight_number,
+            route: `${f.from_iata}-${f.to_iata}`,
+            travel_date: f.depart_date,
+            fare_family: PENDING_BOOKING.fare_family,
+            contact_name: name,
+            contact_phone: phone,
+            total_price_pkr: PENDING_BOOKING.total_price_pkr,
+            payment_method: document.getElementById("bkPayMethod").value,
+            payment_tid: document.getElementById("bkTid").value.trim(),
+            payment_screenshot_b64: recB64,
+            passengers: [{
+              full_name: name,
+              passport_cnic: document.getElementById("bkPassport").value.trim(),
+              nationality: document.getElementById("bkNat").value.trim(),
+            }],
+          }),
+        });
+        closeModal("bookingModal");
+        showToast(`Booking ${res.booking_ref} submitted to Head Office for ticket issuance!`);
+        loadAgentBookings();
+        switchTab("bookings");
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    // ---------- MY BOOKINGS & LEDGER ----------
+    async function loadAgentBookings() {
+      try {
+        const d = await b2bFetch("/api/b2b/my-bookings");
+        const rows = d.bookings || [];
+        const ld = d.ledger || {};
+        document.getElementById("ldTotalBk").textContent = ld.total_bookings || 0;
+        document.getElementById("ldSyncedBk").textContent = ld.synced_to_owner || 0;
+        document.getElementById("ldVolume").textContent = "PKR " + Number(ld.total_net_volume_pkr || 0).toLocaleString();
+
+        const tbody = document.getElementById("bookingsBody");
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:22px;">No bookings submitted yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = rows.map(b => `
+          <tr>
+            <td><strong style="color:var(--gold-bright); font-family:Consolas,monospace;">${esc(b.booking_ref)}</strong></td>
+            <td>${esc(b.contact_name)}<br><span style="font-size:11px; color:var(--muted);">${esc(b.contact_phone)}</span></td>
+            <td><strong>${esc(b.route)}</strong><br><span style="font-size:11px; color:var(--muted);">${esc(b.travel_date)}</span></td>
+            <td>${esc(b.airline)} (${esc(b.fare_family)})</td>
+            <td><strong style="color:#34d399;">PKR ${Number(b.net_price_pkr).toLocaleString()}</strong></td>
+            <td>${esc(b.payment_method)}<br><span style="font-size:11px; color:var(--muted);">${esc(b.payment_tid || "—")}</span></td>
+            <td><span class="pill p-green">${esc(b.status)}</span></td>
+          </tr>
+        `).join("");
+      } catch (_) {}
+    }
+
+    async function loadSettlementConfig() {
+      try {
+        const d = await b2bFetch("/api/b2b/config");
+        const accs = d.payment_accounts || [];
+        document.getElementById("settlementAccountsGrid").innerHTML = accs.length
+          ? accs.map(a => `
+              <div style="background:#061124; border:1px solid var(--gold-border); border-radius:10px; padding:12px; font-size:12.5px;">
+                <strong style="color:var(--gold-bright);">${esc(a.provider)}</strong>
+                <div style="color:#cbd5e1; margin-top:4px;">${esc(a.account_title)}</div>
+                <div style="font-family:Consolas,monospace; color:#34d399; font-weight:800; margin-top:3px;">${esc(a.account_number || "Contact Head Office")}</div>
+                ${a.iban_or_branch ? `<div style="font-size:11px; color:var(--muted); margin-top:2px;">${esc(a.iban_or_branch)}</div>` : ""}
+              </div>
+            `).join("")
+          : `<div style="color:var(--muted); font-size:12.5px;">Settlement accounts sync automatically from AL-AMEER Head Office Bridge.</div>`;
+      } catch (_) {}
+    }
+
+    function openHeadOfficeWhatsApp() {
+      const wa = HEAD_OFFICE.whatsapp || "923001110101";
+      const aid = AGENT_INFO ? AGENT_INFO.agent_id : "Agent";
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(`Assalam-o-Alaikum AL-AMEER Head Office! This is B2B Partner ${aid}. I need ticketing assistance.`)}`, "_blank");
+    }
+
+    // Boot: verify existing session token or show strict login gate
+    if (AGENT_TOKEN) {
+      bootWorkspace().catch(() => showGate());
+    } else {
+      showGate();
+    }
+  </script>
+</body>
+</html>
