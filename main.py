@@ -96,7 +96,12 @@ def _require_agent(authorization: Optional[str]) -> dict[str, Any]:
 
 
 # ==================== UI & STATIC ====================
-@app.get("/", response_class=HTMLResponse)
+@app.api_route("/health", methods=["GET", "HEAD"])
+def health_check():
+    return {"status": "ok"}
+
+
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def agent_home():
     with open(os.path.join(BASE_DIR, "index.html"), "r", encoding="utf-8") as f:
         return HTMLResponse(content=f.read())
